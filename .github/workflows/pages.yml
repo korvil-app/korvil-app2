@@ -20,27 +20,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: "npm"
-
-      - name: Install
-        run: npm ci
-
-      - name: Build
-        env:
-          VITE_SUPABASE_URL: https://pltxhdpwjhnjgkfmneer.supabase.co
-          VITE_SUPABASE_ANON_KEY: sb_publishable_Ev98L1E2NUKN0SIx6q2HbA_yHd8SlJh
-        run: npm run build
-
+      - name: Preparar site (index.html completo, igual ao publicado no Bolt)
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          cp index.html _site/404.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
-
+          path: ./_site
   deploy:
     needs: build
     runs-on: ubuntu-latest
